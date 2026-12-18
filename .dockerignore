@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!pyproject.toml
+!server.py
+!storage.py
+!review.tpl
+!dashboard.tpl
+!skills/
+!skills/**

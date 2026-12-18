@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "linkedin-desk-mcp"
-version = "1.0.0"
+version = "2.0.0"
 description = "Local LinkedIn drafting, job tracking and post analytics for MCP clients"
 requires-python = ">=3.11"
-dependencies = ["mcp==1.29.0"]
+dependencies = ["mcp==1.29.0", "filelock>=3.16,<4", "cryptography>=44,<51"]
 authors = [{name = "Thecoder201061"}]
 
 [project.scripts]
@@ -23,4 +23,4 @@ package-dir = {linkedin_desk = "."}
 include-package-data = false
 
 [tool.setuptools.package-data]
-linkedin_desk = ["review.tpl", "skills/linkedin-desk/SKILL.md"]
+linkedin_desk = ["review.tpl", "dashboard.tpl", "skills/*/SKILL.md"]

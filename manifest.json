@@ -2,8 +2,8 @@
   "manifest_version": "0.4",
   "name": "linkedin-desk-mcp",
   "display_name": "LinkedIn Desk MCP",
-  "version": "1.0.0",
-  "description": "Draft posts, track jobs and analyze supplied metrics locally.",
+  "version": "2.0.0",
+  "description": "Local dashboard, draft calendar, contacts and job tracking for AI assistants.",
   "author": {"name": "Thecoder201061"},
   "server": {
     "type": "uv",

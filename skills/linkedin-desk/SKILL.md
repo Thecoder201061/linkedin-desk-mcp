@@ -30,3 +30,18 @@ Use navigate with analytics for manual lookup. Ask for aggregate counts over com
 ## Example
 
 For “Help me launch Contextify”, ask for a verified demo result. Draft two hooks, check both, then save the selected version. If save_draft returns id 7 and rev 1, review with {"draft_id":7,"revision":1,"open_browser":true} when the user asks to open it. Use real returned IDs.
+
+## Specialist workflows
+
+Use skill_guide(name) or the desk://skills/{name} resource.
+
+- [content-creator](../content-creator/SKILL.md) — write multilingual posts and plan campaigns.
+- [personal-branding](../personal-branding/SKILL.md) — define a consistent professional voice.
+- [job-hunter](../job-hunter/SKILL.md) — review opportunities and keep track of applications.
+- [client-researcher](../client-researcher/SKILL.md) — prioritize supplied leads by stated needs.
+- [profile-optimizer](../profile-optimizer/SKILL.md) — review headlines and About sections.
+- [analytics-expert](../analytics-expert/SKILL.md) — compare performance across channels and dates.
+- [career-strategist](../career-strategist/SKILL.md) — build evidence-based learning plans.
+- [networking-assistant](../networking-assistant/SKILL.md) — prepare personal follow-ups and maintain relationships.
+
+Ask before exporting a dashboard or review. Files are plaintext even with encrypted storage. Run clear_previews on request. The dashboard is a snapshot. Regenerate it after edits. Adapt content manually across channels and never claim it was sent.

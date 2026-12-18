@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Thecoder201061/linkedin-desk-mcp",
-  "description": "Draft LinkedIn posts, track jobs and analyze user-supplied engagement metrics locally.",
+  "description": "Local LinkedIn drafts, job tracking, contacts, content planning and performance dashboard.",
   "repository": {
     "url": "https://github.com/Thecoder201061/linkedin-desk-mcp",
     "source": "github"
   },
   "websiteUrl": "https://thecoder201061.github.io/linkedin-desk-mcp/",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Thecoder201061/linkedin-desk-mcp/releases/download/v1.0.0/linkedin-desk-mcp.mcpb",
-      "fileSha256": "d97e9202e62128df67c46d4c6f4897a179f327db59ccd600e306daf074cbd443",
+      "identifier": "https://github.com/Thecoder201061/linkedin-desk-mcp/releases/download/v2.0.0/linkedin-desk-mcp.mcpb",
+      "fileSha256": "4fdc43f9c2991395287dbc02e4d9c2dc4c48707776c5086758f1f576910ce0c4",
       "transport": {
         "type": "stdio"
       }

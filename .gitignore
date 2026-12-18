@@ -9,3 +9,7 @@ build/
 dist/
 *.egg-info/
 *.mcpb
+
+*.enc
+*.lock
+.ruff_cache/
