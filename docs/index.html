@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn Desk MCP — Draft posts and track jobs locally</title>
+<meta name="description" content="Give your AI assistant 12 local MCP tools for LinkedIn drafts, job applications and post analytics. Install with uv. No LinkedIn API key required.">
+<link rel="canonical" href="https://thecoder201061.github.io/linkedin-desk-mcp/">
+<meta property="og:image" content="https://thecoder201061.github.io/linkedin-desk-mcp/preview.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f2;color:#143c30;font:17px/1.56 Arial,sans-serif}
+main,nav,footer{width:min(1160px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+nav,footer{padding:24px 0;border-bottom:1px solid #cddad0}b{letter-spacing:-.6px;font-size:19px}b i{background:#164c39;color:#ddff96;padding:6px 10px;border-radius:8px;margin-right:10px;font:bold 19px Georgia}
+a{color:inherit;text-underline-offset:4px}nav a,button,.cta{font:bold 14px Arial;text-decoration:none;cursor:pointer;border:1px solid #b6cabf;border-radius:40px;padding:13px 20px;background:transparent;color:inherit}
+nav a:hover,button:hover{background:#dfeddc}header{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:70px 0}
+h1,h2,h3{font:normal clamp(54px,6.1vw,88px)/1.01 Georgia,serif;letter-spacing:-.056em;margin:22px 0}
+em{color:#257356}p{max-width:470px;color:#476355}small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1.4px}
+.cta{display:inline-block;background:#154d3a;color:white;padding:17px 24px;margin:12px 20px 12px 0}.cta:hover{background:#276b52}
+figure{margin:0;background:#d5e6d9;background-image:radial-gradient(#70957c59 1px,transparent 1px);background-size:16px 16px;padding:9% 6%;border-radius:24px}
+img{width:100%;display:block;border-radius:14px;box-shadow:0 14px 32px #11352628}
+figcaption{margin:22px 0 0;text-align:center;font:13px monospace}
+#install{background:#103e31;color:#f7f8f2;border-radius:22px;padding:32px 4%}
+#install p{color:#c2d9cd;font-size:15px;max-width:none}#install button{background:#d7fc99;color:#153f32;flex:none}
+code{font:clamp(13px,1.33vw,18px)/1.6 monospace;overflow-wrap:anywhere}
+#install .row{padding:16px 0;border-bottom:1px solid #417060}
+h2{font-size:clamp(39px,5vw,60px)}h3{font-size:32px}
+section{padding:65px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+article{border-top:1px solid #bbd0c4;padding-top:22px}article p{font-size:16px}footer{border-top:1px solid #bbd0c4;font-size:14px;flex-wrap:wrap}
+@media(max-width:820px){header,.grid{grid-template-columns:1fr;gap:32px}header{padding:42px 0}#install .row{align-items:start;flex-direction:column}nav a{padding:10px 14px}b{font-size:17px}figure{padding:6%}section{padding:36px 0}p{max-width:none}}
+</style></head>
+<body>
+<nav><b><i>D</i>LinkedIn Desk</b><a href="https://github.com/Thecoder201061/linkedin-desk-mcp">GitHub ↗</a></nav>
+<main>
+<header><div><small>12 MCP tools &nbsp; / &nbsp; Python &nbsp; / &nbsp; v1.0</small>
+<h1>Draft locally.<br><em>Post when<br>you're ready.</em></h1>
+<p>Give your AI assistant a place to draft LinkedIn posts, track job applications and compare engagement. Drafts are stored locally. Your AI client can see the text you work on.</p>
+<a class="cta" href="#install">Install LinkedIn Desk ↓</a><a href="https://github.com/Thecoder201061/linkedin-desk-mcp#tools">Explore tools</a></div>
+<figure><img src="preview.png" width="780" height="560" style="height:auto" alt="Local draft preview with character count, Copy text and Open LinkedIn buttons">
+<figcaption><button id="play">Play demo (8s)</button> &nbsp; Sample post</figcaption></figure></header>
+<div id="install"><small>01 &nbsp; Install with uv and Git</small>
+<div class="row"><code>uv tool install git+https://github.com/Thecoder201061/linkedin-desk-mcp.git</code><button id="copy">Copy command</button></div>
+<p>02 &nbsp; Add <strong>linkedin-desk-mcp</strong> as a stdio server in your AI client. <a href="https://github.com/Thecoder201061/linkedin-desk-mcp#connect-a-client">See client settings</a></p></div>
+<section><small>Try these prompts</small><h2>Start with a real task.</h2>
+<div class="grid"><article><small>01 / Writing</small><h3>Review a post</h3><p>“Turn my project notes into two short posts. Check both for contact details and save the one I choose.”</p></article>
+<article><small>02 / Applications</small><h3>Plan follow-ups</h3><p>“Show me the applications in my local tracker that need a follow-up by Friday.”</p></article>
+<article><small>03 / Analytics</small><h3>Compare results</h3><p>“Use the counts I pasted to compare interactions per 100 impressions. Explain how the audience sizes affect the result.”</p></article></div>
+<p>Sign in directly on LinkedIn. Desk opens links and works with data you supply. It cannot read your account or publish for you.</p></section>
+</main><footer>Independent project. No affiliation with LinkedIn.<a href="https://github.com/Thecoder201061/linkedin-desk-mcp/blob/main/skills/linkedin-desk/SKILL.md">Read the agent skill ↗</a></footer>
+<script>
+const copy=document.querySelector('#copy'),play=document.querySelector('#play'),image=document.querySelector('img');
+copy.onclick=async()=>{const code=document.querySelector('code');try{await navigator.clipboard.writeText(code.textContent);copy.textContent='Copied'}catch{window.getSelection().selectAllChildren(code);copy.textContent='Select and copy'}setTimeout(()=>copy.textContent='Copy command',2300)};
+let stop;function reset(){image.src='preview.png';play.textContent='Play demo (8s)';clearTimeout(stop)}
+play.onclick=()=>{if(image.src.endsWith('.gif'))return reset();image.src='demo.gif';play.textContent='Stop demo';stop=setTimeout(reset,7600)};
+</script></body></html>
