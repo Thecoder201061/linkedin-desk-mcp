@@ -232,5 +232,9 @@ def job_review(role: str, location: str) -> str:
     return f"Build a jobs search for {role} in {location}. Ask for selected descriptions and confirmed skills, then use skill_match. Never claim to have applied."
 
 
-if __name__ == "__main__":
+def main():
     app.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

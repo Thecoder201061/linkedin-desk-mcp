@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linkedin-desk-mcp"
+version = "1.0.0"
+description = "Local LinkedIn drafting, job tracking and post analytics for MCP clients"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.29.0"]
+authors = [{name = "Thecoder201061"}]
+
+[project.scripts]
+linkedin-desk-mcp = "linkedin_desk.server:main"
+
+[project.urls]
+Repository = "https://github.com/Thecoder201061/linkedin-desk-mcp"
+Homepage = "https://thecoder201061.github.io/linkedin-desk-mcp/"
+
+[tool.setuptools]
+packages = ["linkedin_desk"]
+package-dir = {linkedin_desk = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+linkedin_desk = ["review.tpl", "skills/linkedin-desk/SKILL.md"]

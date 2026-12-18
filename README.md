@@ -1,43 +1,70 @@
 # LinkedIn Desk MCP
 
-A local assistant for drafting, job searches and reviewing post performance. Bring your own MCP client and use your normal browser. No LinkedIn API keys, cookies or developer application required.
+**Draft LinkedIn posts, keep track of applications and compare engagement in your AI assistant.** LinkedIn Desk runs on your computer. It gives MCP clients 12 tools, two reusable prompts and a [built-in agent skill](skills/linkedin-desk/SKILL.md).
 
-**Account boundary** — The login tool opens [LinkedIn sign-in](https://www.linkedin.com/login) on the computer running the server. Enter your email or phone, password and any verification there. The browser manages the session. The MCP server cannot verify login, read live results or messages, or publish. You control the final action. See [LinkedIn’s automation guidance](https://www.linkedin.com/help/linkedin/answer/a1341543). Independent project with no LinkedIn affiliation.
+[Project website](https://thecoder201061.github.io/linkedin-desk-mcp/) · [Install](#install) · [Screenshot](docs/preview.png) · [Tool reference](#tools) · [Report a bug](https://github.com/Thecoder201061/linkedin-desk-mcp/issues)
 
-## Run locally
+![Local review page showing a sample job tracker post changing from version one to version two and the copy button confirming success](docs/demo.gif)
 
-Use a desktop with Python 3.11 or newer. Open a terminal in the extracted repository.
+*Two revisions of a sample post in the local review page. Copying text leaves the final publishing decision with you.*
+
+## Install
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git installed, run this in a terminal on your desktop.
 
 ```sh
-python -m venv .venv
-# macOS or Linux
-source .venv/bin/activate
-# On Windows PowerShell use .\.venv\Scripts\Activate.ps1 instead
-python -m pip install -r requirements.txt
-python -m unittest -v
-python configure.py
+uv tool install git+https://github.com/Thecoder201061/linkedin-desk-mcp.git
 ```
 
-Merge the printed JSON into your client's MCP settings and restart the client. For clients using other formats, copy the printed command and arguments into a local stdio server entry. The client starts server.py. Running it manually waits for MCP input. On a headless server, open the returned LinkedIn URL yourself. Local preview files need access to the same filesystem.
+This installs the command in an isolated Python environment. If the command isn't found, run `uv tool update-shell` and reopen your terminal. To update from main, rerun the install command with `--force --refresh`.
 
-## Give your agent the skill
+### Connect a client
 
-Copy the whole [linkedin-desk](skills/linkedin-desk/SKILL.md) folder under your client's skills directory or have the agent read the MCP resource `desk://guide`. Both use the same instructions. Two prompts, `launch_post` and `job_review`, guide common tasks.
+Add this entry to the existing MCP configuration and restart the client. For clients with a GUI, select stdio and use the same command with no arguments. If the GUI can't find the executable, supply its full path from `which linkedin-desk-mcp` or `where.exe linkedin-desk-mcp`.
 
-| Ask your agent | Tools |
-| --- | --- |
-| Open LinkedIn sign-in, then show me remote web design roles in India | login, search |
-| Open my analytics and compare these two sets of counts | navigate, performance |
-| Check and save this post, then open a preview | check_copy, save_draft, review |
-| Find my draft and remove its current revision | drafts, delete_draft |
-| Compare this pasted vacancy with my skills | skill_match |
-| Save job 123456 and show follow-ups due by Friday | track_job, pipeline |
+```json
+{
+  "mcpServers": {
+    "linkedin-desk": {
+      "command": "linkedin-desk-mcp",
+      "args": []
+    }
+  }
+}
+```
 
-**Example** — “Draft a post about how Contextify turns a project idea into a PRD. Check the copy, save it and open a review page.” Copy the draft, open LinkedIn, choose the audience and paste it. Changes require the current revision. Close older preview tabs to avoid using stale text.
+Alternatively, in a client with uv on its PATH, use command `uvx` and arguments `["--from", "git+https://github.com/Thecoder201061/linkedin-desk-mcp.git", "linkedin-desk-mcp"]` to run on demand.
 
-## Data and limits
+The server waits for MCP input over stdio. It has no web dashboard. To check the connection, ask your assistant to list the LinkedIn Desk tools and read `desk://guide`. Clients without resource support can load [SKILL.md](skills/linkedin-desk/SKILL.md) directly.
 
-- SQLite records and HTML snapshots are plain text under ~/.linkedin-desk. Set DESK_HOME to choose another private directory. Each person should use a separate directory. Close the server before removing that directory to clear all local records. Browser history and clipboard are separate.
-- Your MCP client and model can receive tool inputs and results. Avoid credentials and sensitive contact information. Search terms appear in browser URLs.
-- The writing budgets are project defaults. Job matching looks for literal labels. Performance divides total reactions, comments and reposts by impressions and multiplies by 100. A zero denominator makes the corresponding rate and combined rate unavailable.
-- Search filters and destinations depend on LinkedIn's website. Browser launch success does not establish that a page loaded. Tests mock browser launch and do not contact LinkedIn.
+## Try it
+
+> Turn these notes into a short LinkedIn post. I built a job tracker in Python that shows follow-ups due today. Check the draft, save it and open a local preview.
+
+> Compare these two posts. A had 800 impressions, 32 reactions, 6 comments and 2 reposts. B had 200 impressions, 12 reactions, 3 comments and 1 repost. Explain the difference.
+
+The second example returns 5% for A, 8% for B and 5.6% overall. The combined rate uses total interactions divided by total impressions. Missing exposure from a zero-impression row makes the combined rate unavailable.
+
+## Tools
+
+| Task | MCP tools | Result |
+| --- | --- | --- |
+| Sign in or browse | `login`, `navigate`, `search` | Official LinkedIn pages and search links for jobs, people, companies and posts |
+| Write | `check_copy`, `save_draft`, `drafts` | Editorial budgets, possible contact details, version checks and saved text |
+| Review | `review`, `delete_draft` | Local HTML preview or removal of a specific revision |
+| Evaluate a job | `skill_match` | Literal skill matches in text you supply. Check synonyms yourself |
+| Track applications | `track_job`, `pipeline` | Local records with stages and follow-up dates |
+| Compare posts | `performance` | Per-post and weighted rates calculated from supplied counts |
+
+Use the prompts `launch_post` and `job_review` for guided writing and vacancy review. The connected AI client provides the language model.
+
+## Privacy and limits
+
+- No LinkedIn API key is needed. The login tool opens [LinkedIn](https://www.linkedin.com/login) in your normal browser. Enter credentials only there. The server cannot read cookies, verify sign-in, fetch private data, submit applications, send messages or publish posts.
+- Drafts, jobs and review snapshots live in plain text under `~/.linkedin-desk`. Set `DESK_HOME` to change the directory. Use separate directories for different users. Your AI client may receive tool arguments and responses. Search terms can appear in browser history.
+- Review files open on the machine running the server. Close old tabs after editing. Stop the server before clearing its data directory. Uninstalling with `uv tool uninstall linkedin-desk-mcp` preserves that data.
+- This independent project has no affiliation with LinkedIn. [LinkedIn automation guidance](https://www.linkedin.com/help/linkedin/answer/a1341543).
+
+## Development
+
+Use Python 3.11+ in a virtual environment. Install with `python -m pip install .`, run `python -m unittest -v` and start the development server with `python server.py`. Tests exercise the MCP stdio protocol and local storage without contacting LinkedIn. Run `python bundle.py` to recreate the MCPB and its SHA-256 metadata in [server.json](server.json).

@@ -1,0 +1,14 @@
+{
+  "manifest_version": "0.4",
+  "name": "linkedin-desk-mcp",
+  "display_name": "LinkedIn Desk MCP",
+  "version": "1.0.0",
+  "description": "Draft posts, track jobs and analyze supplied metrics locally.",
+  "author": {"name": "Thecoder201061"},
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {"command": "uv", "args": ["run", "--directory", "${__dirname}", "server.py"]}
+  },
+  "compatibility": {"platforms": ["darwin","linux","win32"],"runtimes":{"python":">=3.11"}}
+}
