@@ -2,7 +2,7 @@
 
 **Draft LinkedIn posts, keep track of applications and compare engagement in your AI assistant.** LinkedIn Desk runs on your computer. It gives MCP clients 12 tools, two reusable prompts and a [built-in agent skill](skills/linkedin-desk/SKILL.md).
 
-[Project website](https://thecoder201061.github.io/linkedin-desk-mcp/) · [Install](#install) · [Screenshot](docs/preview.png) · [Tool reference](#tools) · [Report a bug](https://github.com/Thecoder201061/linkedin-desk-mcp/issues)
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Thecoder201061%2Flinkedin-desk-mcp/versions/latest) · [Project website](https://thecoder201061.github.io/linkedin-desk-mcp/) · [Install](#install) · [Screenshot](docs/preview.png) · [Tool reference](#tools) · [Report a bug](https://github.com/Thecoder201061/linkedin-desk-mcp/issues)
 
 ![Local review page showing a sample job tracker post changing from version one to version two and the copy button confirming success](docs/demo.gif)
 
@@ -10,13 +10,13 @@
 
 ## Install
 
-With [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git installed, run this in a terminal on your desktop.
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, run this in a terminal on your desktop.
 
 ```sh
-uv tool install git+https://github.com/Thecoder201061/linkedin-desk-mcp.git
+uv tool install https://github.com/Thecoder201061/linkedin-desk-mcp/archive/refs/tags/v1.0.0.zip
 ```
 
-This installs the command in an isolated Python environment. If the command isn't found, run `uv tool update-shell` and reopen your terminal. To update from main, rerun the install command with `--force --refresh`.
+This installs the command in an isolated Python environment. If the command isn't found, run `uv tool update-shell` and reopen your terminal. To update, use the new release URL and add `--force`.
 
 ### Connect a client
 
@@ -33,7 +33,7 @@ Add this entry to the existing MCP configuration and restart the client. For cli
 }
 ```
 
-Alternatively, in a client with uv on its PATH, use command `uvx` and arguments `["--from", "git+https://github.com/Thecoder201061/linkedin-desk-mcp.git", "linkedin-desk-mcp"]` to run on demand.
+Alternatively, in a client with uv on its PATH, use command `uvx` and arguments `["--from", "https://github.com/Thecoder201061/linkedin-desk-mcp/archive/refs/tags/v1.0.0.zip", "linkedin-desk-mcp"]` to run on demand.
 
 The server waits for MCP input over stdio. It has no web dashboard. To check the connection, ask your assistant to list the LinkedIn Desk tools and read `desk://guide`. Clients without resource support can load [SKILL.md](skills/linkedin-desk/SKILL.md) directly.
 
